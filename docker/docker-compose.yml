@@ -1,0 +1,18 @@
+name: seconda
+
+include:
+  - docker-compose-base.yml
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: api
+    env_file:
+      - ../envs/docker.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
